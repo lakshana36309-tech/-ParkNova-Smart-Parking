@@ -1,0 +1,139 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #171C1A;
+    color: #F5F3EA;
+    min-height: 100vh;
+}
+
+.register-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    background:
+        radial-gradient(circle at top left, #35443B, transparent 40%),
+        radial-gradient(circle at bottom right, #35443B, transparent 40%),
+        #171C1A;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 40px;
+    background: #222A25;
+    border: 1px solid #465344;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.logo {
+    text-align: center;
+    font-size: 36px;
+    font-weight: bold;
+    color: #F5F3EA;
+}
+
+.logo span {
+    color: #B9F34A;
+}
+
+.tagline {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #B9F34A;
+    margin-top: 10px;
+    margin-bottom: 30px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 29px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #B9BFB5;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+form label {
+    display: block;
+    margin: 16px 0 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+form input {
+    width: 100%;
+    padding: 14px;
+    background: #171C1A;
+    color: #F5F3EA;
+    border: 1px solid #53604F;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+}
+
+form input:focus {
+    border-color: #B9F34A;
+}
+
+.register-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    background: #B9F34A;
+    color: #171C1A;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-btn:hover {
+    background: #D1FF6A;
+    transform: translateY(-2px);
+}
+
+#registerMessage {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.login-text {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+.login-text a {
+    color: #B9F34A;
+    text-decoration: none;
+}
+
+.back-home {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+    color: #B9BFB5;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.back-home:hover {
+    color: #B9F34A;
+}

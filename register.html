@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkNova | Create Account</title>
+    <link rel="stylesheet" href="register.css">
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <div class="register-card">
+
+            <div class="logo">Park<span>Nova</span></div>
+
+            <p class="tagline">SMARTER PARKING. BETTER CITIES.</p>
+
+            <h1>Create Account</h1>
+            <p class="subtitle">Join ParkNova and simplify your parking experience.</p>
+
+            <form id="registerForm">
+
+                <label>Full Name</label>
+                <input type="text" id="fullName"
+                       placeholder="Enter your full name" required>
+
+                <label>Email Address</label>
+                <input type="email" id="registerEmail"
+                       placeholder="Enter your email" required>
+
+                <label>Password</label>
+                <input type="password" id="registerPassword"
+                       placeholder="Create a password" required minlength="8">
+
+                <label>Confirm Password</label>
+                <input type="password" id="confirmPassword"
+                       placeholder="Confirm your password" required minlength="8">
+
+                <button type="submit" class="register-btn">
+                    Create My Account →
+                </button>
+
+                <p id="registerMessage"></p>
+
+            </form>
+
+            <p class="login-text">
+                Already have an account?
+                <a href="login.html">Login</a>
+            </p>
+
+            <a href="index.html" class="back-home">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+    <script src="register.js"></script>
+
+</body>
+</html>

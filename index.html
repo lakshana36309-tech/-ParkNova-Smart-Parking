@@ -1,0 +1,1045 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ParkNova smart city parking management prototype.">
+    <title>ParkNova | Smart City Parking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <a href="#home" class="logo">PARK<span>NOVA</span></a>
+
+        
+
+<nav id="navigation">
+    <a href="#home">Home</a>
+    <a href="#parking">Find Parking</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#advanced-analytics">Analytics</a>
+    <a href="#features">Features</a>
+    <a href="#google-map">Google Maps</a>
+    <a href="#user-dashboard">My Dashboard</a>
+    <a href="#about">About</a>
+
+    <a href="login.html" class="nav-login" id="navLogin">
+        Login
+    </a>
+
+    <span id="welcomeUser" style="display:none; color:#B9F34A;">
+    </span>
+
+    <button id="logoutBtn" style="display:none;">
+        Logout
+    </button>
+</nav>
+
+
+
+        <a href="#parking" class="nav-button">Find a Spot ↗</a>
+        <button id="menuToggle" class="menu-toggle" aria-label="Toggle navigation">☰</button>
+    </header>
+
+    <!-- HOME -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <p class="eyebrow">SMARTER CITY MOBILITY</p>
+
+            <h1>
+                Your City.<br>
+                Your Space.<br>
+                <span>Zero Parking Stress.</span>
+            </h1>
+
+            <p class="hero-description">
+                Discover smarter parking with ParkNova.
+                Find convenient parking locations and explore
+                a connected urban parking experience.
+            </p>
+
+            <a href="#parking" class="primary-button">
+                Explore Parking →
+            </a>
+        </div>
+
+        <div class="hero-card">
+            <p class="card-label">PARKING NETWORK STATUS</p>
+            <h2><span id="availableCount">248</span></h2>
+            <p id="availableLabel">Available Spaces</p>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="hero-card-bottom">
+                <span id="occupiedLabel">152 Occupied</span>
+                <button id="statusButton">Check Status</button>
+            </div>
+
+            <p id="statusMessage"></p>
+        </div>
+    </section>
+
+    <!-- PARKING SEARCH -->
+    <section id="parking" class="parking-section">
+        <div class="section-heading">
+            <p class="eyebrow">FIND YOUR SPACE</p>
+            <h2>Parking Made Simple</h2>
+            <p>Search available parking locations around the city.</p>
+        </div>
+
+        <form id="parkingSearchForm" class="search-form">
+            <input type="text" id="locationSearch"
+                placeholder="Enter parking location or area..."
+                autocomplete="off">
+
+            <button type="submit" class="primary-button">
+                Search Parking
+            </button>
+        </form>
+
+        <p id="searchMessage"></p>
+        <div id="parkingResults" class="parking-results"></div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="dashboard-section">
+        <div class="section-heading">
+            <p class="eyebrow">PARKNOVA ANALYTICS</p>
+            <h2>Your City at a Glance</h2>
+            <p>Explore a snapshot of our sample smart parking network.</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <div class="dashboard-icon">🅿️</div>
+                <p>Total Parking Spaces</p>
+                <h3 id="totalSpaces">800</h3>
+                <small>Across sample locations</small>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="dashboard-icon">✓</div>
+                <p>Available Spaces</p>
+                <h3 id="dashboardAvailable">453</h3>
+                <small>56.6% available</small>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="dashboard-icon">🚘</div>
+                <p>Occupied Spaces</p>
+                <h3 id="dashboardOccupied">347</h3>
+                <small>43.4% occupied</small>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="dashboard-icon">⚡</div>
+                <p>EV Charging Spaces</p>
+                <h3 id="evSpaces">36</h3>
+                <small>Sample EV capacity</small>
+            </div>
+        </div>
+
+        <!-- SPACE UTILIZATION -->
+        <div class="utilization-card">
+            <div class="utilization-header">
+                <div>
+                    <p class="eyebrow">PARKING CAPACITY</p>
+                    <h3>Space Utilization</h3>
+                </div>
+                <span class="demo-badge">DEMO DATA</span>
+            </div>
+
+            <div class="utilization-bar">
+                <div class="chart-available"></div>
+                <div class="chart-occupied"></div>
+            </div>
+
+            <div class="chart-legend">
+                <div>
+                    <span class="legend-dot available-dot"></span>
+                    Available — 56.6%
+                </div>
+                <div>
+                    <span class="legend-dot occupied-dot"></span>
+                    Occupied — 43.4%
+                </div>
+            </div>
+
+            <p class="chart-note">
+                Illustrative sample data for the ParkNova prototype.
+            </p>
+        </div>
+
+        <!-- PARKING LOCATION COMPARISON -->
+        <div class="comparison-section">
+            <div class="comparison-heading">
+                <p class="eyebrow">LOCATION INSIGHTS</p>
+                <h3>Compare Parking Locations</h3>
+                <p>Explore parking capacity across our sample locations.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-card">
+                    <div class="comparison-top">
+                        <span class="location-icon">🏙️</span>
+                        <span class="location-status">62% Available</span>
+                    </div>
+                    <h4>City Central Parking</h4>
+                    <p>Downtown</p>
+                    <div class="comparison-bar">
+                        <div style="width: 62%"></div>
+                    </div>
+                    <div class="comparison-numbers">
+                        <span>248 Available</span>
+                        <span>400 Total</span>
+                    </div>
+                </div>
+
+                <div class="comparison-card">
+                    <div class="comparison-top">
+                        <span class="location-icon">🚉</span>
+                        <span class="location-status">42.5% Available</span>
+                    </div>
+                    <h4>Metro Smart Parking</h4>
+                    <p>Metro Station</p>
+                    <div class="comparison-bar">
+                        <div style="width: 42.5%"></div>
+                    </div>
+                    <div class="comparison-numbers">
+                        <span>85 Available</span>
+                        <span>200 Total</span>
+                    </div>
+                </div>
+
+                <div class="comparison-card">
+                    <div class="comparison-top">
+                        <span class="location-icon">🏢</span>
+                        <span class="location-status">60% Available</span>
+                    </div>
+                    <h4>Tech Park Parking</h4>
+                    <p>IT Park</p>
+                    <div class="comparison-bar">
+                        <div style="width: 60%"></div>
+                    </div>
+                    <div class="comparison-numbers">
+                        <span>120 Available</span>
+                        <span>200 Total</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PARKING INSIGHTS -->
+        <div class="insights-section">
+            <div class="comparison-heading">
+                <p class="eyebrow">SMART ANALYTICS</p>
+                <h3>Parking Network Insights</h3>
+                <p>Key observations from the sample parking network.</p>
+            </div>
+
+            <div class="insights-grid">
+                <div class="insight-card">
+                    <span class="insight-icon">🏆</span>
+                    <p>Highest Availability</p>
+                    <h3>City Central</h3>
+                    <span class="insight-value">62%</span>
+                    <small>248 of 400 spaces available</small>
+                </div>
+
+                <div class="insight-card">
+                    <span class="insight-icon">📉</span>
+                    <p>Lowest Availability</p>
+                    <h3>Metro Smart</h3>
+                    <span class="insight-value">42.5%</span>
+                    <small>85 of 200 spaces available</small>
+                </div>
+
+                <div class="insight-card">
+                    <span class="insight-icon">⚡</span>
+                    <p>EV-Friendly Locations</p>
+                    <h3>2 Locations</h3>
+                    <span class="insight-value">36</span>
+                    <small>Sample EV charging spaces</small>
+                </div>
+
+                <div class="insight-card">
+                    <span class="insight-icon">🏙️</span>
+                    <p>Total Network Capacity</p>
+                    <h3>800 Spaces</h3>
+                    <span class="insight-value">3</span>
+                    <small>Sample parking locations</small>
+                </div>
+            </div>
+
+            <p class="chart-note">
+                Insights are based on illustrative prototype data.
+            </p>
+        </div>
+
+        <!-- SMART PARKING RECOMMENDATION -->
+        <div class="recommendation-section">
+            <div class="recommendation-content">
+                <div class="recommendation-label">
+                    <span>✦</span> SMART PARKING ASSISTANT
+                </div>
+
+                <h3>Not sure where to park?</h3>
+                <p>
+                    ParkNova recommends a location based on
+                    available parking capacity in our sample network.
+                </p>
+
+                <div class="recommendation-card">
+                    <div class="recommendation-top">
+                        <span class="recommendation-icon">🏆</span>
+                        <span class="recommendation-badge">BEST AVAILABILITY</span>
+                    </div>
+
+                    <h2>City Central Parking</h2>
+                    <p class="recommendation-location">📍 Downtown</p>
+
+                    <div class="recommendation-stats">
+                        <div>
+                            <strong>248</strong>
+                            <span>Available Spaces</span>
+                        </div>
+                        <div>
+                            <strong>62%</strong>
+                            <span>Availability</span>
+                        </div>
+                        <div>
+                            <strong>₹30</strong>
+                            <span>Per Hour</span>
+                        </div>
+                    </div>
+
+                    <div class="recommendation-progress">
+                        <div></div>
+                    </div>
+
+                    <p class="recommendation-note">
+                        Recommended because it has the highest
+                        availability among the three sample locations.
+                    </p>
+
+                    <a href="#parking" class="recommendation-button">
+                        Explore Parking Locations →
+                    </a>
+                </div>
+            </div>
+
+            <div class="recommendation-decoration">
+                <span>✦</span>
+                <div class="decoration-circle"></div>
+                <div class="decoration-circle small-circle"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURE 4: ADVANCED ANALYTICS -->
+    <section id="advanced-analytics" class="advanced-analytics-section">
+        <div class="section-heading">
+            <p class="eyebrow">PARKNOVA INTELLIGENCE</p>
+            <h2>Advanced Parking <span>Analytics</span></h2>
+            <p>Explore deeper performance insights from the sample parking network.</p>
+        </div>
+
+        <div class="advanced-stats-grid">
+            <div class="advanced-stat-card">
+                <span class="advanced-stat-icon">📈</span>
+                <p>Network Occupancy</p>
+                <h3>43.4%</h3>
+                <small>347 of 800 spaces occupied</small>
+            </div>
+
+            <div class="advanced-stat-card">
+                <span class="advanced-stat-icon">🟢</span>
+                <p>Availability Rate</p>
+                <h3>56.6%</h3>
+                <small>453 spaces available</small>
+            </div>
+
+            <div class="advanced-stat-card">
+                <span class="advanced-stat-icon">💰</span>
+                <p>Estimated Hourly Revenue</p>
+                <h3>₹12,805</h3>
+                <small>Illustrative occupied-space estimate</small>
+            </div>
+
+            <div class="advanced-stat-card">
+                <span class="advanced-stat-icon">⚡</span>
+                <p>EV Capacity Share</p>
+                <h3>4.5%</h3>
+                <small>36 of 800 total spaces</small>
+            </div>
+        </div>
+
+        <div class="analytics-panel">
+            <div class="analytics-panel-heading">
+                <div>
+                    <p class="eyebrow">PERFORMANCE REPORT</p>
+                    <h3>Location Performance</h3>
+                </div>
+                <span class="demo-badge">SAMPLE DATA</span>
+            </div>
+
+            <div class="performance-row">
+                <div class="performance-info">
+                    <strong>City Central Parking</strong>
+                    <span>62% Availability</span>
+                </div>
+                <div class="performance-track">
+                    <div class="performance-fill central-fill"></div>
+                </div>
+                <small>248 / 400 Available</small>
+            </div>
+
+            <div class="performance-row">
+                <div class="performance-info">
+                    <strong>Metro Smart Parking</strong>
+                    <span>42.5% Availability</span>
+                </div>
+                <div class="performance-track">
+                    <div class="performance-fill metro-fill"></div>
+                </div>
+                <small>85 / 200 Available</small>
+            </div>
+
+            <div class="performance-row">
+                <div class="performance-info">
+                    <strong>Tech Park Parking</strong>
+                    <span>60% Availability</span>
+                </div>
+                <div class="performance-track">
+                    <div class="performance-fill tech-fill"></div>
+                </div>
+                <small>120 / 200 Available</small>
+            </div>
+        </div>
+
+        <div class="analytics-panel peak-analysis">
+            <div class="analytics-panel-heading">
+                <div>
+                    <p class="eyebrow">PARKING TREND</p>
+                    <h3>Sample Peak-Hour Analysis</h3>
+                    <p>Illustrative occupancy levels during a typical day.</p>
+                </div>
+            </div>
+
+            <div class="peak-chart">
+                <div class="peak-column">
+                    <div class="peak-bar peak-1"></div>
+                    <span>8 AM</span>
+                    <strong>25%</strong>
+                </div>
+                <div class="peak-column">
+                    <div class="peak-bar peak-2"></div>
+                    <span>10 AM</span>
+                    <strong>55%</strong>
+                </div>
+                <div class="peak-column">
+                    <div class="peak-bar peak-3"></div>
+                    <span>12 PM</span>
+                    <strong>75%</strong>
+                </div>
+                <div class="peak-column">
+                    <div class="peak-bar peak-4"></div>
+                    <span>2 PM</span>
+                    <strong>90%</strong>
+                </div>
+                <div class="peak-column">
+                    <div class="peak-bar peak-5"></div>
+                    <span>4 PM</span>
+                    <strong>65%</strong>
+                </div>
+                <div class="peak-column">
+                    <div class="peak-bar peak-6"></div>
+                    <span>6 PM</span>
+                    <strong>35%</strong>
+                </div>
+            </div>
+
+            <p class="chart-note">
+                Peak-hour values are illustrative examples, not measured live traffic.
+            </p>
+        </div>
+
+        <div class="analytics-insight">
+            <span>✦ NETWORK OBSERVATION</span>
+            <h3>City Central currently leads in sample availability.</h3>
+            <p>
+                Metro Smart Parking has the lowest availability percentage.
+                These insights can help demonstrate how parking operators
+                could compare locations and plan capacity.
+            </p>
+        </div>
+    </section>
+
+    <!-- FEATURE 5 - PARKING COMPARISON -->
+    <section id="parking-comparison" class="comparison-section">
+        <div class="section-heading">
+            <span class="section-tag">SMART PARKING DECISIONS</span>
+            <h2>Compare <span>Parking Locations</span></h2>
+            <p>Compare parking availability, prices and EV facilities.</p>
+        </div>
+
+        <div class="comparison-container">
+            <div class="comparison-selectors">
+                <div class="comparison-field">
+                    <label for="compareLocation1">First Location</label>
+                    <select id="compareLocation1">
+                        <option value="central">City Central Parking</option>
+                        <option value="metro">Metro Smart Parking</option>
+                        <option value="tech">Tech Park Parking</option>
+                    </select>
+                </div>
+
+                <div class="comparison-vs">VS</div>
+
+                <div class="comparison-field">
+                    <label for="compareLocation2">Second Location</label>
+                    <select id="compareLocation2">
+                        <option value="metro">Metro Smart Parking</option>
+                        <option value="central">City Central Parking</option>
+                        <option value="tech">Tech Park Parking</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="button" id="compareParkingBtn" class="compare-btn">
+                Compare Locations →
+            </button>
+
+            <div id="comparisonResults" class="comparison-results">
+                <div class="comparison-card">
+                    <span class="comparison-label">LOCATION 1</span>
+                    <h3 id="compareName1">City Central Parking</h3>
+                    <div class="comparison-stat">
+                        <span>Available Spaces</span>
+                        <strong id="compareAvailable1">248</strong>
+                    </div>
+                    <div class="comparison-stat">
+                        <span>Hourly Price</span>
+                        <strong id="comparePrice1">₹30</strong>
+                    </div>
+                    <div class="comparison-stat">
+                        <span>EV Charging</span>
+                        <strong id="compareEV1">Available</strong>
+                    </div>
+                    <div class="comparison-stat">
+                        <span>Availability</span>
+                        <strong id="compareRate1">62%</strong>
+                    </div>
+                </div>
+
+                <div class="comparison-card">
+                    <span class="comparison-label">LOCATION 2</span>
+                    <h3 id="compareName2">Metro Smart Parking</h3>
+                    <div class="comparison-stat">
+                        <span>Available Spaces</span>
+                        <strong id="compareAvailable2">85</strong>
+                    </div>
+                    <div class="comparison-stat">
+                        <span>Hourly Price</span>
+                        <strong id="comparePrice2">₹25</strong>
+                    </div>
+                    <div class="comparison-stat">
+                        <span>EV Charging</span>
+                        <strong id="compareEV2">Available</strong>
+                    </div>
+                    <div class="comparison-stat">
+                        <span>Availability</span>
+                        <strong id="compareRate2">42.5%</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div id="comparisonWinner" class="comparison-winner">
+                Select locations and compare them to see the result.
+            </div>
+
+            <p class="comparison-note">
+                Note: All parking information is illustrative sample data.
+            </p>
+        </div>
+    </section>
+
+    <!-- PARKING COST CALCULATOR -->
+    <section id="cost-calculator" class="cost-calculator-section">
+        <div class="section-heading">
+            <span class="section-tag">SMART PARKING TOOLS</span>
+            <h2>Parking Cost <span>Calculator</span></h2>
+            <p>Estimate your parking expenses before choosing a space.</p>
+        </div>
+
+        <div class="calculator-container">
+            <div class="calculator-form">
+                <h3>Calculate Your Parking Fee</h3>
+                <p>Enter your parking details below.</p>
+
+                <div class="calculator-field">
+                    <label for="calculatorLocation">Parking Location</label>
+                    <select id="calculatorLocation">
+                        <option value="central">City Central Parking</option>
+                        <option value="metro">Metro Smart Parking</option>
+                        <option value="tech">Tech Park Parking</option>
+                    </select>
+                </div>
+
+                <div class="calculator-field">
+                    <label for="parkingHours">Parking Duration (Hours)</label>
+                    <input type="number" id="parkingHours"
+                        min="1" max="24" value="2">
+                </div>
+
+                <button type="button" id="calculateCostBtn">
+                    Calculate Estimated Cost →
+                </button>
+            </div>
+
+            <div class="calculator-result">
+                <span>YOUR ESTIMATED PARKING FEE</span>
+                <h2 id="calculatedCost">₹60</h2>
+
+                <div class="cost-breakdown">
+                    <div>
+                        <span>Hourly Rate</span>
+                        <strong id="hourlyRate">₹30</strong>
+                    </div>
+                    <div>
+                        <span>Duration</span>
+                        <strong id="durationDisplay">2 Hours</strong>
+                    </div>
+                    <div>
+                        <span>Location</span>
+                        <strong id="locationDisplay">City Central</strong>
+                    </div>
+                </div>
+
+                <p class="calculator-note">
+                    *This is an estimated cost based on sample parking rates.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="features-section">
+        <div class="section-heading">
+            <p class="eyebrow">WHY PARKNOVA?</p>
+            <h2>Designed for Smarter Parking</h2>
+            <p>Explore features that make everyday parking easier.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Live Availability</h3>
+                <p>Explore parking availability through an easy-to-read interface.</p>
+                <button class="feature-button" data-feature="availability">
+                    Explore Feature →
+                </button>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📍</div>
+                <h3>Smart Location</h3>
+                <p>Search parking areas and discover convenient locations.</p>
+                <button class="feature-button" data-feature="location">
+                    Explore Feature →
+                </button>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>EV Friendly</h3>
+                <p>Identify sample parking locations with EV charging facilities.</p>
+                <button class="feature-button" data-feature="ev">
+                    Explore Feature →
+                </button>
+            </div>
+        </div>
+
+        <div id="featureDetails" class="feature-details">
+            <button id="closeFeature" class="close-feature" aria-label="Close">×</button>
+            <h3 id="featureTitle">Explore ParkNova Features</h3>
+            <p id="featureDescription">Select a feature above to learn more.</p>
+        </div>
+    </section>
+
+    <!-- FEATURE 6 - EV CHARGING FINDER -->
+    <section id="ev-charging" class="ev-charging-section">
+        <div class="section-heading">
+            <span class="section-tag">SUSTAINABLE SMART PARKING</span>
+            <h2>EV <span>Charging Finder</span></h2>
+            <p>Explore parking locations with electric vehicle charging facilities.</p>
+        </div>
+
+        <div class="ev-container">
+            <div class="ev-intro">
+                <div class="ev-icon">⚡</div>
+                <h3>Find Your Charging Spot</h3>
+                <p>Select a parking location to view its EV charging information.</p>
+            </div>
+
+            <div class="ev-selector">
+                <label for="evLocationSelect">Select Parking Location</label>
+                <select id="evLocationSelect">
+                    <option value="central">City Central Parking</option>
+                    <option value="metro">Metro Smart Parking</option>
+                    <option value="tech">Tech Park Parking</option>
+                </select>
+            </div>
+
+            <div class="ev-results">
+                <div class="ev-result-card">
+                    <span>EV FACILITY</span>
+                    <h3 id="evFacilityStatus">Available</h3>
+                    <p>Charging facility status</p>
+                </div>
+
+                <div class="ev-result-card">
+                    <span>EV SPACES</span>
+                    <h3 id="evSpaceCount">20</h3>
+                    <p>Illustrative EV space count</p>
+                </div>
+
+                <div class="ev-result-card">
+                    <span>LOCATION</span>
+                    <h3 id="evParkingName">City Central</h3>
+                    <p>Selected parking area</p>
+                </div>
+            </div>
+
+            <div id="evMessage" class="ev-message">
+                EV charging facilities are listed for this sample location.
+            </div>
+
+            <p class="ev-note">
+                Note: EV facility information is illustrative sample data, not live charger status.
+            </p>
+        </div>
+    </section>
+
+    <!-- GOOGLE MAPS SECTION: ONLY ONE MAP -->
+    <section id="google-map" class="google-map-section">
+        <div class="section-heading">
+            <p class="eyebrow">EXPLORE YOUR CITY</p>
+            <h2>Find Parking on <span>Google Maps</span></h2>
+            <p>Explore Coimbatore and its surrounding areas.</p>
+        </div>
+
+        <div class="google-map-container">
+            <div class="google-map-info">
+                <h3>Explore Coimbatore</h3>
+                <p>View the city map and explore nearby areas.</p>
+
+                <a href="https://www.google.com/maps/search/parking+in+Coimbatore/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="map-directions-btn">
+                    Explore Parking on Google Maps →
+                </a>
+            </div>
+
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125324.23529546314!2d76.87777271791938!3d11.009912541848385!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba859af2f971cb5%3A0x2fc1c81e183ed282!2sCoimbatore%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1796143165898!5m2!1sen!2sin"
+                width="100%"
+                height="450"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+        </div>
+
+        <!-- PARKING LOCATION CARDS -->
+        <div class="map-parking-locations">
+            <h3>Explore Parking Locations</h3>
+
+            <div class="map-location-grid">
+                <div class="map-location-card">
+                    <h4>🏙️ City Central Parking</h4>
+                    <p>Downtown</p>
+                    <strong>248 Available Spaces</strong>
+                    <a href="https://www.google.com/maps/search/?api=1&query=parking+Coimbatore"
+                        target="_blank" rel="noopener noreferrer">
+                        Get Directions →
+                    </a>
+                </div>
+
+                <div class="map-location-card">
+                    <h4>🚉 Metro Smart Parking</h4>
+                    <p>Metro Station</p>
+                    <strong>85 Available Spaces</strong>
+                    <a href="https://www.google.com/maps/search/?api=1&query=metro+parking+Coimbatore"
+                        target="_blank" rel="noopener noreferrer">
+                        Get Directions →
+                    </a>
+                </div>
+
+                <div class="map-location-card">
+                    <h4>🏢 Tech Park Parking</h4>
+                    <p>IT Park</p>
+                    <strong>120 Available Spaces</strong>
+                    <a href="https://www.google.com/maps/search/?api=1&query=IT+park+parking+Coimbatore"
+                        target="_blank" rel="noopener noreferrer">
+                        Get Directions →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURE 1 - INTERACTIVE PARKING SLOT MAP -->
+    <section id="parking-map" class="parking-map-section">
+        <div class="section-heading">
+            <span class="section-tag">SMART PARKING EXPERIENCE</span>
+            <h2>Explore Your <span>Parking Space</span></h2>
+            <p>Select a parking location and explore individual parking slots.</p>
+        </div>
+
+        <div class="parking-map-container">
+            <div class="parking-map-top">
+                <div>
+                    <h3>Parking Slot Overview</h3>
+                    <p>Interactive parking layout</p>
+                </div>
+
+                <select id="mapLocation">
+                    <option value="central">City Central Parking</option>
+                    <option value="metro">Metro Smart Parking</option>
+                    <option value="tech">Tech Park Parking</option>
+                </select>
+            </div>
+
+            <div class="slot-legend">
+                <span><i class="legend-dot available"></i> Available</span>
+                <span><i class="legend-dot occupied"></i> Occupied</span>
+                <span><i class="legend-dot reserved"></i> Reserved</span>
+                <span><i class="legend-dot ev"></i> EV Charging</span>
+            </div>
+
+            <div class="parking-grid" id="parkingGrid"></div>
+
+            <div class="slot-details" id="slotDetails">
+                <span>SELECT A PARKING SLOT</span>
+                <h3>Choose your space</h3>
+                <p>Click any slot above to view its details.</p>
+            </div>
+
+            <!-- SMART PARKING BOOKING FORM -->
+            <div id="bookingPanel" class="booking-panel" hidden>
+                <div class="booking-heading">
+                    <span>RESERVE YOUR SPACE</span>
+                    <h2>Complete Your Booking</h2>
+                    <p>Choose your parking schedule below.</p>
+                </div>
+
+                <div class="booking-summary">
+                    <div>
+                        <span>LOCATION</span>
+                        <h3 id="bookingLocation">City Central Parking</h3>
+                    </div>
+                    <div>
+                        <span>SELECTED SLOT</span>
+                        <h3 id="bookingSlot">P01</h3>
+                    </div>
+                </div>
+
+                <form id="bookingForm">
+                    <div class="booking-fields">
+                        <div class="booking-field">
+                            <label for="bookingDate">Parking Date</label>
+                            <input type="date" id="bookingDate" required>
+                        </div>
+
+                        <div class="booking-field">
+                            <label for="arrivalTime">Arrival Time</label>
+                            <input type="time" id="arrivalTime" required>
+                        </div>
+
+                        <div class="booking-field">
+                            <label for="departureTime">Departure Time</label>
+                            <input type="time" id="departureTime" required>
+                        </div>
+                    </div>
+
+                    <div class="booking-price">
+                        <span>Estimated Parking Fee</span>
+                        <h2 id="estimatedFee">₹30</h2>
+                    </div>
+
+                    <button type="submit" class="confirm-booking-btn">
+                        Confirm Booking →
+                    </button>
+                </form>
+
+                <div id="bookingMessage" class="booking-message"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURE 7 - USER DASHBOARD -->
+    <section id="user-dashboard" class="user-dashboard-section">
+        <div class="section-heading">
+            <span class="section-tag">YOUR PARKNOVA SPACE</span>
+            <h2>My <span>Parking Dashboard</span></h2>
+            <p>Manage your favourite locations and view your recent activity.</p>
+        </div>
+
+        <div class="user-summary-grid">
+            <div class="user-summary-card">
+                <span>⭐</span>
+                <p>Favourite Locations</p>
+                <h3 id="favouriteCount">0</h3>
+            </div>
+
+            <div class="user-summary-card">
+                <span>🔍</span>
+                <p>Recent Searches</p>
+                <h3 id="recentSearchCount">0</h3>
+            </div>
+
+            <div class="user-summary-card">
+                <span>🎫</span>
+                <p>Booking History</p>
+                <h3 id="bookingHistoryCount">0</h3>
+            </div>
+        </div>
+
+        <div class="user-dashboard-grid">
+            <div class="user-panel">
+                <div class="user-panel-heading">
+                    <div>
+                        <span>YOUR PREFERRED SPOTS</span>
+                        <h3>Favourite Locations</h3>
+                    </div>
+                    <span>⭐</span>
+                </div>
+
+                <div class="favourite-controls">
+                    <select id="favouriteLocation">
+                        <option value="City Central Parking">City Central Parking</option>
+                        <option value="Metro Smart Parking">Metro Smart Parking</option>
+                        <option value="Tech Park Parking">Tech Park Parking</option>
+                    </select>
+
+                    <button type="button" id="addFavouriteBtn">
+                        + Add Favourite
+                    </button>
+                </div>
+
+                <div id="favouriteList" class="activity-list">
+                    <p class="empty-activity">No favourite locations added yet.</p>
+                </div>
+            </div>
+
+            <div class="user-panel">
+                <div class="user-panel-heading">
+                    <div>
+                        <span>YOUR LATEST ACTIVITY</span>
+                        <h3>Recent Searches</h3>
+                    </div>
+                    <span>🔍</span>
+                </div>
+
+                <div id="recentSearchList" class="activity-list">
+                    <p class="empty-activity">No recent searches yet.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="user-panel booking-history-panel">
+            <div class="user-panel-heading">
+                <div>
+                    <span>YOUR RESERVATIONS</span>
+                    <h3>Booking History</h3>
+                </div>
+                <span>🎫</span>
+            </div>
+
+            <div id="bookingHistoryList" class="activity-list">
+                <p class="empty-activity">No bookings recorded yet.</p>
+            </div>
+        </div>
+
+        <p class="user-dashboard-note">
+            Your activity is stored locally in this browser. This is a front-end prototype.
+        </p>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about-section">
+        <div class="about-content">
+            <p class="eyebrow">ABOUT PARKNOVA</p>
+            <h2>Making Urban Parking Smarter</h2>
+
+            <p>
+                ParkNova is a smart city parking website prototype
+                designed to simplify the parking experience.
+                It brings parking search, sample availability
+                information and dashboard analytics together
+                in one user-friendly interface.
+            </p>
+        </div>
+    </section>
+
+    
+<!-- PROFESSIONAL FOOTER -->
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+            <a href="#home" class="logo">
+                PARK<span>NOVA</span>
+            </a>
+
+            <p>Smarter Parking. Better Cities. Zero Hassle.</p>
+
+            <small>
+                Making urban parking smarter, simpler and more convenient.
+            </small>
+        </div>
+
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <a href="#home">Home</a>
+            <a href="#parking">Find Parking</a>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#advanced-analytics">Analytics</a>
+        </div>
+
+        <div class="footer-links">
+            <h3>Explore</h3>
+            <a href="#features">Features</a>
+            <a href="#ev-charging">EV Charging</a>
+            <a href="#google-map">Google Maps</a>
+            <a href="#about">About Us</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <small>
+            © 2026 ParkNova. All Rights Reserved.
+        </small>
+
+        <small>
+            Smart Parking Management Prototype | CSE Project
+        </small>
+    </div>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
